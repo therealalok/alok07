@@ -12,22 +12,26 @@
 <link rel="apple-touch-icon" href="nayalogo.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* ========== 1. VARIABLES — "Matchday Programme" ========== */
+/* ========== 1. VARIABLES — "Matchday Programme" ==========
+   Type system:
+   --f-d  Anton                  headlines, name, ticker (single weight: always 400, never faux-bold)
+   --f-l  Barlow Semi Condensed  labels, chips, nav, captions (sentence case)
+   --f-b  Barlow                 body copy                                              */
 :root{
   --paper:#F1ECE2;--paper-2:#E6DFD1;--ink:#141210;--muted:#5C574E;--line:#CFC6B4;
   --red:#C8102E;--pitch:#0F3D2E;--gold:#F2B632;--white:#FFFDF8;
-  --f-d:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
-  --f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-d:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --f-l:"Barlow Semi Condensed","Barlow","Arial Narrow",system-ui,sans-serif;
+  --f-b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);--h:64px;--top:calc(var(--h) + env(safe-area-inset-top));
   --pad:clamp(16px,4vw,48px);--max:1280px;
 }
 /* ========== 2. BASE ========== */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(16px,.4vw + 14px,18px)/1.65 var(--f-b);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 clamp(17px,.4vw + 15px,19px)/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
 img{max-width:100%;-webkit-user-drag:none;user-select:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -37,19 +41,19 @@ h1,h2,h3,p{margin:0}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 #education :focus-visible,#contact :focus-visible,#viewer :focus-visible{outline-color:var(--gold)}
 .wrap{width:100%;max-width:calc(var(--max) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
-.mono{font:500 .72rem/1.3 var(--f-m);letter-spacing:.14em;text-transform:uppercase}
+.mono{font:600 .98rem/1.2 var(--f-l);letter-spacing:.03em}
 .skip{position:absolute;left:var(--pad);top:-80px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
 .skip:focus{top:8px}
 section{position:relative;padding-block:clamp(64px,10vw,136px)}
 .sec-h{display:flex;align-items:flex-start;gap:16px;margin-bottom:clamp(28px,4vw,56px)}
-.sec-h .mono{background:var(--red);color:var(--white);padding:4px 8px}
-h2{font:900 clamp(2.6rem,10vw,8rem)/.88 var(--f-d);text-transform:uppercase;letter-spacing:-.01em}
-/* ========== 3. HEADER (solid, no blur: cheaper to scroll) ========== */
+.sec-h .mono{background:var(--red);color:var(--white);padding:4px 9px}
+h2{font:400 clamp(2.6rem,10vw,8rem)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.005em}
+/* ========== 3. HEADER ========== */
 header{position:sticky;top:0;z-index:60;height:var(--top);padding-top:env(safe-area-inset-top);background:var(--paper);border-bottom:1px solid var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:100%}
-.brand{position:relative;z-index:70;display:flex;align-items:center;min-height:44px;font:900 1.6rem/1 var(--f-d);text-transform:uppercase}
+.brand{position:relative;z-index:70;display:flex;align-items:center;min-height:44px;font:400 1.7rem/1 var(--f-d);letter-spacing:.02em;text-transform:uppercase}
 nav ul{display:flex;gap:clamp(16px,3vw,36px)}
-nav a{position:relative;display:flex;align-items:center;min-height:44px;font-size:.9rem;font-weight:500}
+nav a{position:relative;display:flex;align-items:center;min-height:44px;font:600 1.08rem/1 var(--f-l);letter-spacing:.03em}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 nav a:hover::after,nav a[aria-current="true"]::after{transform:scaleX(1)}
 nav a i{display:none}
@@ -64,22 +68,23 @@ nav a i{display:none}
   nav{position:fixed;inset:0;z-index:65;overflow-y:auto;background:var(--paper);padding:calc(var(--top) + 24px) var(--pad) calc(24px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
   nav.open{opacity:1;visibility:visible}
   nav ul{flex-direction:column;gap:0}
-  nav a{gap:16px;padding-block:10px;border-bottom:1px solid var(--line);font:900 clamp(2.6rem,14vw,4.5rem)/1 var(--f-d);text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease);transition-delay:calc(var(--i)*40ms)}
+  nav a{gap:16px;padding-block:10px;border-bottom:1px solid var(--line);font:400 clamp(2.6rem,14vw,4.5rem)/1 var(--f-d);letter-spacing:.01em;text-transform:uppercase;opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease),transform .3s var(--ease);transition-delay:calc(var(--i)*40ms)}
   nav.open a{opacity:1;transform:none}
-  nav a i{display:inline;font:500 .8rem var(--f-m);color:var(--red)}
+  nav a i{display:inline;font:600 1rem var(--f-l);color:var(--red)}
   nav a::after{display:none}
 }
 /* ========== 4. HERO ========== */
 .hero{padding-block:clamp(32px,6vw,80px);overflow:hidden;overflow:clip}
 .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
-h1{font:900 clamp(4.2rem,19vw,12rem)/.84 var(--f-d);text-transform:uppercase;letter-spacing:-.015em}
-h1 .l{display:block;overflow:hidden;padding-top:.04em}
+/* name: Anton, a touch smaller than before (was 12rem max) */
+h1{font:400 clamp(3.8rem,15vw,9.6rem)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.012em}
+h1 .l{display:block;overflow:hidden;padding:.06em 0}
 h1 .l>span{display:inline-block;animation:up .6s var(--ease) both}
 h1 .l+.l{color:var(--red)}
 h1 .l+.l>span{animation-delay:.08s}
 @keyframes up{from{transform:translateY(105%)}}
-.tag{max-width:34em;margin-top:28px;padding-top:20px;border-top:3px solid var(--ink);animation:fade .5s .3s both}
+.tag{max-width:34em;margin-top:28px;padding-top:20px;border-top:3px solid var(--ink);font-size:1.08em;animation:fade .5s .3s both}
 @keyframes fade{from{opacity:0}}
 .collage{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
 .collage::-webkit-scrollbar{display:none}
@@ -96,10 +101,12 @@ h1 .l+.l>span{animation-delay:.08s}
   .pc:nth-child(4){right:0;top:34%;rotate:7deg;z-index:3}
   .pc.drag{cursor:grabbing;box-shadow:0 22px 40px rgba(20,18,16,.3);scale:1.03}
 }
-.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--white)}
-.tk{display:inline-flex;animation:tk 36s linear infinite}
+/* ticker: overflow hidden = no scrollbar, ever. Loops on every device. */
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--white);scrollbar-width:none}
+.ticker::-webkit-scrollbar{display:none}
+.tk{display:inline-flex;animation:tk 36s linear infinite;will-change:transform}
 .ticker:hover .tk,.ticker.off .tk{animation-play-state:paused}
-.tk span{padding:14px 0;font:800 clamp(1.4rem,3vw,2rem)/1 var(--f-d);text-transform:uppercase}
+.tk span{padding:14px 0;font:400 clamp(1.4rem,3vw,2rem)/1 var(--f-d);letter-spacing:.03em;text-transform:uppercase}
 .tk .sp{color:var(--gold);padding-inline:24px}
 @keyframes tk{to{transform:translateX(-50%)}}
 /* ========== 5. GALLERY ========== */
@@ -108,14 +115,15 @@ h1 .l+.l>span{animation-delay:.08s}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px}
 .chips::-webkit-scrollbar{display:none}
 .chips.can{cursor:grab}
-.chip{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:2px;font:500 .74rem var(--f-m);letter-spacing:.1em;text-transform:uppercase}
-.chip b{font-weight:500;opacity:.75}
+@media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
+.chip{flex:none;display:flex;align-items:baseline;gap:9px;min-height:44px;padding:0 18px;align-items:center;border:1px solid var(--ink);border-radius:2px;font:600 1.1rem/1 var(--f-l);letter-spacing:.02em;white-space:nowrap}
+.chip b{font-weight:500;opacity:.6;font-variant-numeric:tabular-nums}
 .chip:hover{background:var(--paper-2)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .cat{margin-bottom:clamp(48px,7vw,96px);scroll-margin-top:calc(var(--top) + 80px)}
 .cat:last-child{margin-bottom:0}
 .cat-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
-.cat-h h3{font:900 clamp(2rem,5vw,3.6rem)/1 var(--f-d);text-transform:uppercase}
+.cat-h h3{font:400 clamp(2rem,5vw,3.6rem)/1 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
 .cat-h .mono{color:var(--red)}
 .cat-h hr{flex:1;margin:0;border:0;border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(12px,2vw,24px)}
@@ -123,14 +131,13 @@ h1 .l+.l>span{animation-delay:.08s}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{display:block;width:100%;text-align:left;-webkit-tap-highlight-color:transparent}
-/* fixed 4:5 mount + contain = never cropped, never jumps */
 .frame{position:relative;display:block;aspect-ratio:4/5;background:var(--paper-2);overflow:hidden}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s,transform .35s var(--ease)}
 .frame.ready img{opacity:1}
 .frame.err img{display:none}
 .frame .go{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;background:var(--red);color:var(--white);opacity:0;transition:opacity .2s}
 .cap{display:flex;gap:12px;margin-top:10px;padding-top:8px;border-top:2px solid var(--ink);overflow-wrap:anywhere;transition:border-color .2s}
-.cap .mono{text-transform:none;letter-spacing:.06em}
+.cap .mono{font-size:1.02rem;letter-spacing:.02em}
 .cap .mono:first-child{color:var(--red);flex:none}
 .card:active .frame{opacity:.75}
 @media(hover:hover) and (pointer:fine){
@@ -141,30 +148,37 @@ h1 .l+.l>span{animation-delay:.08s}
 /* ========== 6. EDUCATION ========== */
 #education{background:var(--pitch);color:var(--paper)}
 .split{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:48px}.split .sec-h{flex-direction:column}}
+.split>*{min-width:0}
+@media(min-width:900px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px}
+  .split .sec-h{flex-direction:column;container-type:inline-size}
+  /* BUG FIX: heading is sized to its own column so "EDUCATION" can never run into the timeline.
+     First line = fallback for old browsers, second = container-relative size. */
+  .split .sec-h h2{font-size:clamp(2.6rem,5.4vw,5.6rem);font-size:min(8rem,21cqw)}
+}
 .tl{display:grid;gap:48px;padding-left:28px;border-left:1px solid rgba(241,236,226,.35)}
 .tl li{position:relative}
 .tl li::before{content:"";position:absolute;left:-34px;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--gold)}
-.tl h3{margin-bottom:10px;font:800 clamp(1.6rem,3vw,2.4rem)/1.05 var(--f-d);text-transform:uppercase}
-.tl p{max-width:62ch;opacity:.85}
+.tl h3{margin-bottom:10px;font:400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
+.tl p{max-width:62ch;opacity:.88}
 /* ========== 7. SKILLS ========== */
 .sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:900px){.sk{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
 .sk li{display:flex;flex-direction:column;align-items:flex-start;gap:28px;padding:20px;background:var(--white);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s}
 .sk li:hover{transform:translateY(-4px);border-color:var(--ink)}
 .sk img{width:44px;height:44px}
-.sk span{font:500 1rem var(--f-m)}
+.sk span{font:600 1.3rem/1 var(--f-l);letter-spacing:.02em}
 /* ========== 8. CONTACT + FOOTER ========== */
 #contact{background:var(--ink);color:var(--paper)}
 .rows{border-top:1px solid rgba(241,236,226,.25)}
 .row{display:grid;gap:6px;align-items:center;padding-block:clamp(18px,2.4vw,28px);border-bottom:1px solid rgba(241,236,226,.25)}
 @media(min-width:700px){.row{grid-template-columns:200px minmax(0,1fr)}}
-.row>.mono{color:var(--gold)}
-.val{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font:800 clamp(1.5rem,4vw,3rem)/1.15 var(--f-d);overflow-wrap:anywhere;min-width:0}
+.row>.mono{color:var(--gold);font-size:1.1rem}
+.val{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font:400 clamp(1.5rem,4vw,3rem)/1.15 var(--f-d);letter-spacing:.015em;overflow-wrap:anywhere;min-width:0}
 .val a{display:inline-flex;align-items:center;gap:12px;min-width:0;min-height:44px;border-bottom:2px solid transparent}
 .val a::after{content:"↗";color:var(--gold);font-size:.7em}
 .val a:hover{border-color:var(--gold)}
-.copy{min-height:44px;padding:0 14px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font:500 .72rem var(--f-m);letter-spacing:.12em;text-transform:uppercase}
+.copy{min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font:600 1.05rem/1 var(--f-l);letter-spacing:.03em}
 .copy:hover{background:var(--gold);color:var(--ink)}
 .sp-card{max-width:420px;margin-top:56px;border:1px solid rgba(241,236,226,.25);border-radius:12px;overflow:hidden}
 .sp-card iframe{display:block;width:100%;height:352px;border:0}
@@ -175,7 +189,7 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 #viewer{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0D0C0B;color:var(--paper);overflow:hidden}
 #viewer[open]{display:flex;flex-direction:column}
 .vt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px}
-.vt>.mono{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none}
+.vt>.mono{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vr{display:flex;align-items:center;gap:16px;flex:none}
 .vc{color:var(--gold)}
 .x,.nv{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(241,236,226,.35);border-radius:2px;font-size:1.5rem;line-height:1}
@@ -194,11 +208,12 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
   .stage img{left:8px;width:calc(100% - 16px)}
   .nv{top:auto;bottom:-60px;margin:0}
 }
+/* Reduced motion: UI animations off, but the ticker keeps looping (slower, no scrollbar) */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   nav a{opacity:1;transform:none}
-  .ticker{overflow-x:auto}
+  .tk{animation:tk 90s linear infinite!important}
 }
 </style>
 </head>
@@ -207,7 +222,7 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#about">PORTFOLIO</a>
+    <a class="brand" href="#about">Alok Sharma</a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav id="nav" aria-label="Primary">
       <ul>
@@ -262,10 +277,10 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
     <div class="wrap">
       <div class="sec-h"><span class="mono">04</span><h2 id="t-s">Skills</h2></div>
       <ul class="sk">
-        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy"><span>html</span></li>
-        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy"><span>css</span></li>
-        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="44" height="44" loading="lazy"><span>python</span></li>
-        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg" alt="" width="44" height="44" loading="lazy"><span>photoshop</span></li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="44" height="44" loading="lazy"><span>HTML</span></li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="44" height="44" loading="lazy"><span>CSS</span></li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="" width="44" height="44" loading="lazy"><span>Python</span></li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg" alt="" width="44" height="44" loading="lazy"><span>Photoshop</span></li>
       </ul>
     </div>
   </section>
@@ -336,7 +351,7 @@ const PROJECTS = {
     { title: "robboxmo copy.jpg", img: "robboxmo copy.jpg" },
     { title: "heavymetalfootball.jpg", img: "heavymetalfootball.jpg" }
   ],
-  "Supporters' voice": [
+  "Supporters’ voice": [
     { title: "slotout.jpeg", img: "slotout.jpeg" }
   ]
 };
@@ -431,7 +446,7 @@ function addChip(label, count) {
   b.setAttribute('aria-pressed', label === 'All');
   b.setAttribute('aria-controls', 'gallery');
   n.textContent = pad(count);
-  b.append(label + ' ', n);
+  b.append(label, n);
   chips.append(b);
 }
 addChip('All', ALL.length);
@@ -540,7 +555,7 @@ function dragScroll(el) {
 dragScroll(chips);
 dragScroll(collage);
 
-/* ---------- ticker (paused when off screen) ---------- */
+/* ---------- ticker (always loops; paused when off screen or hovered) ---------- */
 const words = [...Object.keys(PROJECTS), 'football posters', 'creative visuals', 'Instagram reels', 'European football'];
 const run = words.map(w => '<span>' + w + '</span><span class="sp">/</span>').join('');
 $('#tk').innerHTML = run.repeat(4);
