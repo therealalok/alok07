@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F1ECE2">
 <title>Alok Sharma — Portfolio</title>
-<meta name="description" content="Alok Sharma is a Computer Science student designing premium football posters, YouTube thumbnails, and social media flyers.">
+<meta name="description" content="I am a Computer Science student designing premium football posters, creative visuals, and engaging Instagram reels around European football.">
 <meta property="og:title" content="Alok Sharma — Portfolio">
-<meta property="og:description" content="Alok Sharma is a Computer Science student designing premium football posters, YouTube thumbnails, and social media flyers.">
 <meta property="og:type" content="website">
 <link rel="icon" href="nayalogo.png?v=3">
 <link rel="apple-touch-icon" href="nayalogo.png?v=3">
@@ -18,7 +17,7 @@
 /* ========== 1. VARIABLES — "Matchday Programme" ==========
    Type system:
    --f-d  Anton                  headlines, name, ticker (single weight: always 400, never faux-bold)
-   --f-l  Barlow Semi Condensed  labels, chips, nav (sentence case)
+   --f-l  Barlow Semi Condensed  labels, chips, nav, captions (sentence case)
    --f-b  Barlow                 body copy                                              */
 :root{
   --paper:#F1ECE2;--paper-2:#E6DFD1;--ink:#141210;--muted:#5C574E;--line:#CFC6B4;
@@ -37,7 +36,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 ul{list-style:none;margin:0;padding:0}
-h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 #education :focus-visible,#contact :focus-visible,#viewer :focus-visible{outline-color:var(--gold)}
@@ -90,7 +89,7 @@ h1 .l+.l>span{animation-delay:.08s}
 .collage{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
 .collage::-webkit-scrollbar{display:none}
 .pc{flex:0 0 clamp(130px,36vw,200px);aspect-ratio:4/5;padding:6px;background:var(--white);box-shadow:0 6px 18px rgba(20,18,16,.18);user-select:none}
-.pc img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pc.err img{display:none}
 @media(min-width:900px){
   .hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
@@ -126,31 +125,28 @@ h1 .l+.l>span{animation-delay:.08s}
 .cat-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
 .cat-h h3{font:400 clamp(2rem,5vw,3.6rem)/1 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
 .cat-h .mono{color:var(--red)}
-.cat-h hr,.grp-h hr{flex:1;margin:0;border:0;border-top:1px solid var(--line)}
-/* sub-headings inside a category (Matchday groups) */
-.grp+.grp{margin-top:clamp(36px,5vw,64px)}
-.grp-h{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.grp-h h4{font:600 1.15rem/1 var(--f-l);letter-spacing:.08em;text-transform:uppercase}
-.grp-h .mono{color:var(--red);font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(12px,2vw,24px);align-items:start}
+.cat-h hr{flex:1;margin:0;border:0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(12px,2vw,24px)}
 @media(min-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* Thumbnails (16:9): big cards, 1 column on phones, 2 from 700px, so two pieces fill the row on purpose */
-.grid.thumbs{grid-template-columns:minmax(0,1fr)}
-@media(min-width:700px){.grid.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.grid>li.wide{align-self:center}
 .card{display:block;width:100%;text-align:left;-webkit-tap-highlight-color:transparent}
 .frame{position:relative;display:block;aspect-ratio:4/5;background:var(--paper-2);overflow:hidden}
-.frame.wide{aspect-ratio:16/9}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s,transform .35s var(--ease)}
 .frame.ready img{opacity:1}
 .frame.err img{display:none}
+.cat[data-cat="Thumbnails"] .frame{
+  aspect-ratio:16/9;
+}   
 .frame .go{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;background:var(--red);color:var(--white);opacity:0;transition:opacity .2s}
+.cap{display:flex;gap:12px;margin-top:10px;padding-top:8px;border-top:2px solid var(--ink);overflow-wrap:anywhere;transition:border-color .2s}
+.cap .mono{font-size:1.02rem;letter-spacing:.02em}
+.cap .mono:first-child{color:var(--red);flex:none}
 .card:active .frame{opacity:.75}
 @media(hover:hover) and (pointer:fine){
   .card:hover .frame img{transform:scale(1.03)}
   .card:hover .go{opacity:1}
+  .card:hover .cap{border-color:var(--red)}
 }
 /* ========== 6. EDUCATION ========== */
 #education{background:var(--pitch);color:var(--paper)}
@@ -187,6 +183,8 @@ h1 .l+.l>span{animation-delay:.08s}
 .val a:hover{border-color:var(--gold)}
 .copy{min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font:600 1.05rem/1 var(--f-l);letter-spacing:.03em}
 .copy:hover{background:var(--gold);color:var(--ink)}
+.sp-card{max-width:420px;margin-top:56px;border:1px solid rgba(241,236,226,.25);border-radius:12px;overflow:hidden}
+.sp-card iframe{display:block;width:100%;height:352px;border:0}
 footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper)}
 .top{width:48px;height:48px;border:1px solid var(--paper)}
 .top:hover{background:var(--paper);color:var(--ink)}
@@ -194,6 +192,8 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 #viewer{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0D0C0B;color:var(--paper);overflow:hidden}
 #viewer[open]{display:flex;flex-direction:column}
 .vt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px}
+.vt>.mono{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr{display:flex;align-items:center;gap:16px;flex:none}
 .vc{color:var(--gold)}
 .x,.nv{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(241,236,226,.35);border-radius:2px;font-size:1.5rem;line-height:1}
 .x:hover,.nv:hover{background:var(--paper);color:var(--ink)}
@@ -294,9 +294,10 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
       <ul class="rows">
         <li class="row"><span class="mono">Email</span><span class="val"><a href="mailto:alokkynwa@gmail.com">alokkynwa@gmail.com</a><button class="copy" id="copy" type="button" aria-live="polite">Copy</button></span></li>
         <li class="row"><span class="mono">Phone</span><span class="val"><a href="tel:+9779843538473">+9779843538473</a></span></li>
-        <li class="row"><span class="mono">Instagram</span><span class="val"><a href="https://instagram.com/alokynwa" target="_blank" rel="noopener">alokynwa</a><span>/ alok.ynwa</span></span></li>
-        <li class="row"><span class="mono">X</span><span class="val"><a href="https://x.com/alokynwa" target="_blank" rel="noopener">alokynwa</a></span></li>
+        <li class="row"><span class="mono">Instagram</span><span class="val">alokynwa / alok.ynwa</span></li>
+        <li class="row"><span class="mono">X</span><span class="val">alokynwa</span></li>
       </ul>
+      <div class="sp-card"><iframe title="Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbMDoHDwVN2tF?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
     </div>
   </section>
 </main>
@@ -305,8 +306,8 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 
 <dialog id="viewer" aria-label="Image viewer">
   <div class="vt">
-    <span class="mono vc" id="vcount" aria-live="polite"></span>
-    <button class="x" id="vx" type="button" aria-label="Close">×</button>
+    <span class="mono" id="vtitle"></span>
+    <div class="vr"><span class="mono vc" id="vcount" aria-live="polite"></span><button class="x" id="vx" type="button" aria-label="Close">×</button></div>
   </div>
   <div class="stage" id="stage">
     <img id="vimg" alt="" draggable="false">
@@ -318,73 +319,43 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 
 <script>
 /* ============================================================
-   PROJECTS — one flat list. Add a poster = add one line.
-   Fields:  img       file name (do not rename files)
-            alt       short description for screen readers (never displayed)
-            category  must be one of CATEGORY_ORDER
-            group     sub-heading inside a category (see GROUP_ORDER), or null
-            rank      overall ranking across the whole site
-
-   // EDIT RANK HERE: 1 = best
-   Lower number = shown earlier. Ranks only need to be in the right order
-   (gaps and decimals such as 2.5 are fine). Ties keep the order written below.
+   PROJECTS — add or remove posters here.
+   Structure: folder name → array of { title, img }
+   The folder order here is the order on the page.
    ============================================================ */
-const ITEMS = [
-  // EDIT RANK HERE: 1 = best  (rank is the last value on each line)
-  // ---- Matchday / International ----
-  { img: "portugalvcongo copy.jpg",   alt: "Argentina vs Austria matchday poster",           category: "Matchday", group: "International", rank: 1 },
-  { img: "poruzb copy.jpg",           alt: "Portugal vs Colombia matchday poster",           category: "Matchday", group: "International", rank: 2 },
-  // ---- Matchday / Liverpool ----
-  { img: "livvpsg.jpeg",              alt: "Liverpool vs PSG matchday poster",               category: "Matchday", group: "Liverpool",     rank: 3 },
-  { img: "lfcvatm.jpeg",              alt: "Liverpool vs Atlético Madrid matchday poster",   category: "Matchday", group: "Liverpool",     rank: 4 },
-  // ---- Matchday / International ----
-  { img: "fravswe.jpeg",              alt: "France international matchday poster",           category: "Matchday", group: "International", rank: 5 },
-  // ---- Matchday / Cricket (CONFIRM: looks like a Nepal cricket poster) ----
-  { img: "llvjk.jpeg",                alt: "Nepal cricket matchday poster",                  category: "Matchday", group: "Cricket",       rank: 6 },
-  // ---- Matchday / International ----
-  { img: "argvspa copy.jpg",          alt: "Argentina vs Spain matchday poster",             category: "Matchday", group: "International", rank: 7 },
-  // ---- Matchday / Liverpool ----
-  { img: "livvmunatanfield. copy.jpg",alt: "Liverpool vs Manchester United matchday poster", category: "Matchday", group: "Liverpool",     rank: 8 },
-  // ---- Matchday / International ----
-  { img: "engvarg.jpeg",              alt: "England vs Argentina matchday poster",           category: "Matchday", group: "International", rank: 9 },
-  { img: "fravspa.jpeg",              alt: "France vs Spain matchday poster",                category: "Matchday", group: "International", rank: 10 },
-  { img: "engnorway.jpg",             alt: "England vs Norway matchday poster",              category: "Matchday", group: "International", rank: 11 },
-  { img: "spainbelgium.jpeg",         alt: "Spain vs Belgium matchday poster",               category: "Matchday", group: "International", rank: 12 },
-  { img: "porcong.jpeg",              alt: "Portugal vs Congo matchday poster",              category: "Matchday", group: "International", rank: 13 },
-  // ---- Matchday / Liverpool ----
-  { img: "lfcvbre copy.jpg",          alt: "Liverpool vs Brentford matchday poster",         category: "Matchday", group: "Liverpool",     rank: 14 },
-  { img: "livvgal.jpeg",              alt: "Liverpool vs Galatasaray matchday poster",       category: "Matchday", group: "Liverpool",     rank: 15 },
-  // ---- Thumbnails ----
-  { img: "chaos copy.jpg",            alt: "Cricket chaos YouTube thumbnail",                category: "Thumbnails", group: null,          rank: 16 },
-  { img: "RONNY copy.jpg",            alt: "Human or alien YouTube thumbnail",               category: "Thumbnails", group: null,          rank: 17 },
-  // ---- Tributes & News ----
-  { img: "cr7 copy.jpg",              alt: "Cristiano Ronaldo tribute poster",               category: "Tributes & News", group: null,     rank: 18 },
-  { img: "WhatsApp Image 2026-07-17 at 10.23.59 PM.jpeg", alt: "Szoboszlai tribute poster",  category: "Tributes & News", group: null,     rank: 19 },
-  { img: "curtisjonesfinal.jpg",      alt: "Curtis Jones tribute poster",                    category: "Tributes & News", group: null,     rank: 20 },
-  { img: "ThankyouMo.jpeg",           alt: "Thank you Mo Salah tribute poster",              category: "Tributes & News", group: null,     rank: 21 },
-  { img: "ThankyouRobbo.jpeg",        alt: "Thank you Robbo tribute poster",                 category: "Tributes & News", group: null,     rank: 22 },
-  { img: "slotout.jpeg",              alt: "Slot out football news graphic",                 category: "Tributes & News", group: null,     rank: 23 }
-];
-
-/* Order of the category chips and ticker words. */
-const CATEGORY_ORDER = ["Matchday", "Thumbnails", "Tributes & News"];
-/* Sub-headings, only for categories listed here. Order = order on the page. */
-const GROUP_ORDER = { "Matchday": ["Liverpool", "International", "Cricket"] };
-/* Categories shown as 16:9 instead of 4:5. */
-const WIDE_CATEGORIES = ["Thumbnails"];
-
-/* Sorting helper: change a rank number and the whole site reorders. */
-const byRank = (a, b) => a.rank - b.rank;
-const ranked = list => [...list].sort(byRank);
-const BEST = ranked(ITEMS);
-
-/* [[groupName | null, items sorted by rank], ...] for one category */
-function groupsOf(cat, items) {
-  const order = GROUP_ORDER[cat];
-  if (!order) return [[null, ranked(items)]];
-  const names = [...new Set([...order, ...items.map(i => i.group)])];
-  return names.map(g => [g, ranked(items.filter(i => i.group === g))]).filter(([, a]) => a.length);
-}
+const PROJECTS = {
+  "Matchday": [
+    { title: "argvaut", img: "portugalvcongo copy.jpg" },
+     { title: "porvcol", img: "poruzb copy.jpg" },
+     { title: "livvpsg", img: "livvpsg.jpeg" },
+     { title: "livvatm", img: "lfcvatm.jpeg" },
+     { title: "fravwe", img: "fravswe.jpeg" }, 
+     { title: "llvjk", img: "llvjk.jpeg" },
+     { title: "argvspa", img: "argvspa copy.jpg" },
+    { title: "livvmun", img: "livvmunatanfield. copy.jpg" },
+    { title: "engvarg", img: "engvarg.jpeg" },
+    { title: "fravspa", img: "fravspa.jpeg" },
+    { title: "engvnor", img: "engnorway.jpg" },
+    { title: "spavbel", img: "spainbelgium.jpeg" }, 
+    { title: "porvcon", img: "porcong.jpeg" },
+    { title: "livvbre", img: "lfcvbre copy.jpg" },
+    { title: "livvgal", img: "livvgal.jpeg" }
+  ],
+    "Thumbnails": [
+    { title: "chaos", img: "chaos copy.jpg" },
+    { title: "humanoralien", img: "RONNY copy.jpg" },
+  ],
+  "Danke": [
+    { title: "cr7", img: "cr7 copy.jpg" },
+    { title: "szobo8", img: "WhatsApp Image 2026-07-17 at 10.23.59 PM.jpeg" },
+    { title: "curtisjonesfinal.jpg", img: "curtisjonesfinal.jpg" },
+    { title: "ThankyouMo.jpeg", img: "ThankyouMo.jpeg" },
+    { title: "ThankyouRobbo.jpeg", img: "ThankyouRobbo.jpeg" },
+  ],
+  "Supporters’ voice": [
+    { title: "slotout.jpeg", img: "slotout.jpeg" }
+  ]
+};
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -392,13 +363,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const WIDE = matchMedia('(min-width: 900px)');
 const pad = n => String(n).padStart(2, '0');
+const ALL = Object.values(PROJECTS).flat();
 const src = it => encodeURI(it.img);
-const isWide = it => WIDE_CATEGORIES.includes(it.category);
-/* artwork is never cropped, unless it is within ~5% of the frame ratio anyway */
-function fitCover(img, target) {
-  const r = img.naturalWidth / img.naturalHeight;
-  if (r && Math.abs(r / target - 1) <= 0.05) img.style.objectFit = 'cover';
-}
 
 /* ---------- viewer ---------- */
 const dlg = $('#viewer'), stage = $('#stage'), vimg = $('#vimg'), vld = $('#vld');
@@ -406,6 +372,7 @@ let list = [], cur = 0, opener = null, token = 0;
 function show(i) {
   cur = (i + list.length) % list.length;
   const it = list[cur], t = ++token, next = new Image();
+  $('#vtitle').textContent = it.title;
   $('#vcount').textContent = pad(cur + 1) + ' / ' + pad(list.length);
   vimg.classList.add('out');
   const wait = setTimeout(() => { if (t === token) vld.hidden = false; }, 200);
@@ -414,7 +381,7 @@ function show(i) {
     if (t !== token) return;
     vld.hidden = true;
     vimg.style.transform = '';
-    vimg.alt = it.alt; vimg.src = next.src;
+    vimg.alt = it.title; vimg.src = next.src;
     vimg.classList.remove('out');
     [1, -1].forEach(d => { new Image().src = src(list[(cur + d + list.length) % list.length]); });
   };
@@ -474,77 +441,46 @@ stage.addEventListener('pointercancel', endSwipe);
 
 /* ---------- gallery + filters ---------- */
 const gal = $('#gallery'), chips = $('#chips');
-function addChip(label, key, count) {
+function addChip(label, count) {
   const b = document.createElement('button'), n = document.createElement('b');
-  b.type = 'button'; b.className = 'chip'; b.dataset.f = key;
-  b.setAttribute('aria-pressed', key === 'best');
+  b.type = 'button'; b.className = 'chip'; b.dataset.f = label;
+  b.setAttribute('aria-pressed', label === 'All');
   b.setAttribute('aria-controls', 'gallery');
   n.textContent = pad(count);
   b.append(label, n);
   chips.append(b);
 }
-function makeCard(it, eager) {
-  const li = document.createElement('li'), b = document.createElement('button'), wide = isWide(it);
-  b.type = 'button'; b.className = 'card';
-  b.innerHTML = '<span class="frame"><img decoding="async" draggable="false"><span class="go" aria-hidden="true">↗</span></span>';
-  const frame = $('.frame', b), img = $('img', b);
-  if (wide) { frame.classList.add('wide'); li.className = 'wide'; }
-  img.alt = it.alt;
-  img.width = wide ? 1280 : 800; img.height = wide ? 720 : 1000;
-  img.loading = eager ? 'eager' : 'lazy';
-  img.onload = () => { frame.classList.add('ready'); fitCover(img, wide ? 16 / 9 : 4 / 5); };
-  img.onerror = () => frame.classList.add('err');
-  img.src = src(it);
-  b.item = it;
-  b.onclick = () => {
-    /* viewer order = exactly what is on screen */
-    const visible = $$('.cat:not([hidden]) .card');
-    openViewer(visible.map(c => c.item), visible.indexOf(b), b);
-  };
-  li.append(b);
-  return li;
-}
-const countOf = n => { const s = document.createElement('span'); s.className = 'mono'; s.textContent = pad(n); return s; };
-
-addChip('Best of', 'best', BEST.length);
-
-/* "Best of": one flat grid, strictly by rank, no headings */
-const bestCat = document.createElement('article');
-bestCat.className = 'cat'; bestCat.dataset.cat = 'best';
-bestCat.setAttribute('aria-label', 'Best of');
-bestCat.innerHTML = '<ul class="grid"></ul>';
-BEST.forEach((it, k) => $('.grid', bestCat).append(makeCard(it, k < 4)));
-gal.append(bestCat);
-
-/* one article per category */
-CATEGORY_ORDER.forEach(name => {
-  const items = ITEMS.filter(i => i.category === name);
-  if (!items.length) return;
-  addChip(name, name, items.length);
+addChip('All', ALL.length);
+Object.entries(PROJECTS).forEach(([name, items]) => {
+  addChip(name, items.length);
   const cat = document.createElement('article');
-  cat.className = 'cat'; cat.dataset.cat = name; cat.hidden = true;
-  cat.innerHTML = '<div class="cat-h"><h3></h3><span class="mono"></span><hr></div>';
+  cat.className = 'cat'; cat.dataset.cat = name;
+  cat.innerHTML = '<div class="cat-h"><h3></h3><span class="mono"></span><hr></div><ul class="grid"></ul>';
   $('h3', cat).textContent = name;
   $('.mono', cat).textContent = pad(items.length);
-  groupsOf(name, items).forEach(([g, arr]) => {
-    const wrap = document.createElement('div'), grid = document.createElement('ul');
-    wrap.className = 'grp';
-    grid.className = 'grid' + (WIDE_CATEGORIES.includes(name) ? ' thumbs' : '');
-    if (g) {
-      const h = document.createElement('div'), t = document.createElement('h4');
-      h.className = 'grp-h'; t.textContent = g;
-      h.append(t, countOf(arr.length), document.createElement('hr'));
-      wrap.append(h);
-    }
-    arr.forEach(it => grid.append(makeCard(it, false)));
-    wrap.append(grid); cat.append(wrap);
+  items.forEach((it, k) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'card';
+    b.innerHTML = '<span class="frame"><img loading="lazy" decoding="async" draggable="false"><span class="go" aria-hidden="true">↗</span></span><span class="cap"><span class="mono"></span><span class="mono"></span></span>';
+    const frame = $('.frame', b), img = $('img', b), cap = $$('.mono', b);
+    cap[0].textContent = pad(k + 1); cap[1].textContent = it.title;
+    img.alt = it.title;
+    img.onload = () => frame.classList.add('ready');
+    img.onerror = () => frame.classList.add('err');
+    img.src = src(it);
+    b.item = it;
+    b.onclick = () => {
+      const visible = $$('.cat:not([hidden]) .card');
+      openViewer(visible.map(c => c.item), visible.indexOf(b), b);
+    };
+    li.append(b); $('.grid', cat).append(li);
   });
   gal.append(cat);
 });
 chips.addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', c === b));
-  $$('.cat', gal).forEach(c => { c.hidden = c.dataset.cat !== b.dataset.f; });
+  $$('.cat', gal).forEach(c => { c.hidden = !(b.dataset.f === 'All' || c.dataset.cat === b.dataset.f); });
   /* if already deep in the gallery, return to the start of the new set */
   const bar = $('#chipbar');
   const y = gal.getBoundingClientRect().top + scrollY - bar.offsetHeight - $('header').offsetHeight - 32;
@@ -552,15 +488,13 @@ chips.addEventListener('click', e => {
   if (!RM && gal.animate) gal.animate([{ opacity: 0 }, { opacity: 1 }], 200);
 });
 
-/* ---------- hero posters (top 4 by rank) ---------- */
+/* ---------- hero posters (Matchday first) ---------- */
 const collage = $('#collage');
 let z = 5;
-BEST.slice(0, 4).forEach((it, k) => {
+ALL.slice(0, 4).forEach((it, k) => {
   const b = document.createElement('button'), img = document.createElement('img');
-  b.type = 'button'; b.className = 'pc'; b.setAttribute('aria-label', it.alt);
-  img.alt = it.alt; img.width = 400; img.height = 500;
-  img.decoding = 'async'; img.loading = k ? 'lazy' : 'eager'; img.draggable = false;
-  img.onload = () => fitCover(img, 4 / 5);
+  b.type = 'button'; b.className = 'pc'; b.setAttribute('aria-label', it.title);
+  img.alt = it.title; img.decoding = 'async'; img.loading = k ? 'lazy' : 'eager'; img.draggable = false;
   img.onerror = () => b.classList.add('err');
   img.src = src(it);
   b.append(img); collage.append(b);
@@ -591,7 +525,7 @@ BEST.slice(0, 4).forEach((it, k) => {
   b.addEventListener('pointercancel', stop);
   b.addEventListener('click', e => {
     if (moved && e.detail) return;           /* it was a drag, not a click */
-    openViewer(BEST, k, b);
+    openViewer(ALL, k, b);
   });
   WIDE.addEventListener('change', () => { x = y = 0; b.style.translate = ''; b.style.zIndex = ''; });
 });
@@ -623,10 +557,8 @@ dragScroll(chips);
 dragScroll(collage);
 
 /* ---------- ticker (always loops; paused when off screen or hovered) ---------- */
-/* words = category names + the same three things the hero tagline says */
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const words = [...CATEGORY_ORDER, 'Football posters', 'YouTube thumbnails', 'Social media flyers'];
-const run = words.map(w => '<span>' + esc(w) + '</span><span class="sp">/</span>').join('');
+const words = [...Object.keys(PROJECTS), 'football posters', 'creative visuals', 'Instagram reels', 'European football'];
+const run = words.map(w => '<span>' + w + '</span><span class="sp">/</span>').join('');
 $('#tk').innerHTML = run.repeat(4);
 new IntersectionObserver(([e]) => $('#ticker').classList.toggle('off', !e.isIntersecting)).observe($('#ticker'));
 
