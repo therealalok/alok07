@@ -15,18 +15,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* ========== 1. VARIABLES — "Matchday Programme" ==========
-   Type system:
-   --f-d  Anton                  headlines, name, ticker (single weight: always 400, never faux-bold)
-   --f-l  Barlow Semi Condensed  labels, chips, nav, captions (sentence case)
-   --f-b  Barlow                 body copy                                              */
+   --f-d  Anton                  headlines, name, ticker (always 400)
+   --f-l  Barlow Semi Condensed  labels, chips, nav
+   --f-b  Barlow                 body copy                        */
 :root{
-  --paper:#F1ECE2;--paper-2:#E6DFD1;--ink:#141210;--muted:#5C574E;--line:#CFC6B4;
+  --paper:#F1ECE2;--paper-2:#E6DFD1;--ink:#141210;--line:#CFC6B4;
   --red:#C8102E;--pitch:#0F3D2E;--gold:#F2B632;--white:#FFFDF8;
   --f-d:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;
   --f-l:"Barlow Semi Condensed","Barlow","Arial Narrow",system-ui,sans-serif;
   --f-b:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);--h:64px;--top:calc(var(--h) + env(safe-area-inset-top));
   --pad:clamp(16px,4vw,48px);--max:1280px;
+  --gap:clamp(12px,2.5vw,32px);--radius:clamp(12px,2.5vw,32px);
 }
 /* ========== 2. BASE ========== */
 *,*::before,*::after{box-sizing:border-box}
@@ -39,7 +39,7 @@ ul{list-style:none;margin:0;padding:0}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-#education :focus-visible,#contact :focus-visible,#viewer :focus-visible{outline-color:var(--gold)}
+#projects :focus-visible,#education :focus-visible,#contact :focus-visible,#viewer :focus-visible{outline-color:var(--gold)}
 .wrap{width:100%;max-width:calc(var(--max) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
 .mono{font:600 .98rem/1.2 var(--f-l);letter-spacing:.03em}
 .skip{position:absolute;left:var(--pad);top:-80px;z-index:200;background:var(--ink);color:var(--paper);padding:10px 16px}
@@ -77,7 +77,6 @@ nav a i{display:none}
 .hero{padding-block:clamp(32px,6vw,80px);overflow:hidden;overflow:clip}
 .pitch{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
-/* name: Anton, a touch smaller than before (was 12rem max) */
 h1{font:400 clamp(3.8rem,15vw,9.6rem)/.95 var(--f-d);text-transform:uppercase;letter-spacing:.012em}
 h1 .l{display:block;overflow:hidden;padding:.06em 0}
 h1 .l>span{display:inline-block;animation:up .6s var(--ease) both}
@@ -89,7 +88,7 @@ h1 .l+.l>span{animation-delay:.08s}
 .collage{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:4px 0 12px}
 .collage::-webkit-scrollbar{display:none}
 .pc{flex:0 0 clamp(130px,36vw,200px);aspect-ratio:4/5;padding:6px;background:var(--white);box-shadow:0 6px 18px rgba(20,18,16,.18);user-select:none}
-.pc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pc img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;color:transparent}
 .pc.err img{display:none}
 @media(min-width:900px){
   .hero-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
@@ -101,52 +100,46 @@ h1 .l+.l>span{animation-delay:.08s}
   .pc:nth-child(4){right:0;top:34%;rotate:7deg;z-index:3}
   .pc.drag{cursor:grabbing;box-shadow:0 22px 40px rgba(20,18,16,.3);scale:1.03}
 }
-/* ticker: overflow hidden = no scrollbar, ever. Loops on every device. */
-.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--white);scrollbar-width:none}
-.ticker::-webkit-scrollbar{display:none}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--white)}
 .tk{display:inline-flex;animation:tk 36s linear infinite;will-change:transform}
 .ticker:hover .tk,.ticker.off .tk{animation-play-state:paused}
 .tk span{padding:14px 0;font:400 clamp(1.4rem,3vw,2rem)/1 var(--f-d);letter-spacing:.03em;text-transform:uppercase}
 .tk .sp{color:var(--gold);padding-inline:24px}
 @keyframes tk{to{transform:translateX(-50%)}}
 /* ========== 5. GALLERY ========== */
-#projects{padding-top:clamp(48px,7vw,96px)}
-.chips-w{position:sticky;top:var(--top);z-index:20;margin-bottom:32px;padding-block:10px;background:var(--paper);border-bottom:1px solid var(--ink)}
+#projects{padding-top:clamp(48px,7vw,96px);background:#000;color:var(--paper)}
+.chips-w{position:sticky;top:var(--top);z-index:20;margin-bottom:clamp(28px,4vw,48px);padding-block:10px;background:#000}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:5px}
 .chips::-webkit-scrollbar{display:none}
 .chips.can{cursor:grab}
 @media(min-width:900px){.chips{flex-wrap:wrap;overflow:visible}}
-.chip{flex:none;display:flex;align-items:baseline;gap:9px;min-height:44px;padding:0 18px;align-items:center;border:1px solid var(--ink);border-radius:2px;font:600 1.1rem/1 var(--f-l);letter-spacing:.02em;white-space:nowrap}
-.chip b{font-weight:500;opacity:.6;font-variant-numeric:tabular-nums}
-.chip:hover{background:var(--paper-2)}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.cat{margin-bottom:clamp(48px,7vw,96px);scroll-margin-top:calc(var(--top) + 80px)}
+.chip{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid rgba(241,236,226,.35);border-radius:999px;font:600 1.1rem/1 var(--f-l);letter-spacing:.02em;white-space:nowrap}
+.chip b{font-weight:500;opacity:.65;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.cat{margin-bottom:clamp(56px,8vw,112px);scroll-margin-top:calc(var(--top) + 80px)}
 .cat:last-child{margin-bottom:0}
-.cat-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.cat-h{display:flex;align-items:baseline;gap:16px;margin-bottom:var(--gap)}
 .cat-h h3{font:400 clamp(2rem,5vw,3.6rem)/1 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
-.cat-h .mono{color:var(--red)}
-.cat-h hr{flex:1;margin:0;border:0;border-top:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px clamp(12px,2vw,24px)}
-@media(min-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{display:block;width:100%;text-align:left;-webkit-tap-highlight-color:transparent}
-.frame{position:relative;display:block;aspect-ratio:4/5;background:var(--paper-2);overflow:hidden}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .25s,transform .35s var(--ease)}
+.cat-h .mono{color:var(--gold)}
+.cat-h hr{flex:1;min-width:0;margin:0;border:0;border-top:1px solid rgba(241,236,226,.2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.cat[data-cat="Thumbnails"] .grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.cat[data-cat="Thumbnails"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.grid,.cat[data-cat="Thumbnails"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:block;width:100%;border-radius:var(--radius);-webkit-tap-highlight-color:transparent}
+/* the 4/5 and 16/9 ratios are loading placeholders; script sets the real ratio */
+.frame{display:block;width:100%;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:#111}
+.cat[data-cat="Thumbnails"] .frame{aspect-ratio:16/9}
+.frame img{display:block;width:100%;height:100%;opacity:0;color:transparent;transition:opacity .25s}
+.frame.ready{background:none}
 .frame.ready img{opacity:1}
 .frame.err img{display:none}
-.cat[data-cat="Thumbnails"] .frame{
-  aspect-ratio:16/9;
-}   
-.frame .go{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;background:var(--red);color:var(--white);opacity:0;transition:opacity .2s}
-.cap{display:flex;gap:12px;margin-top:10px;padding-top:8px;border-top:2px solid var(--ink);overflow-wrap:anywhere;transition:border-color .2s}
-.cap .mono{font-size:1.02rem;letter-spacing:.02em}
-.cap .mono:first-child{color:var(--red);flex:none}
-.card:active .frame{opacity:.75}
-@media(hover:hover) and (pointer:fine){
-  .card:hover .frame img{transform:scale(1.03)}
-  .card:hover .go{opacity:1}
-  .card:hover .cap{border-color:var(--red)}
+.card:active{opacity:.75}
+/* the whole tile zooms, so the artwork is never cropped */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card{transition:transform .35s var(--ease)}
+  .card:hover{transform:scale(1.025)}
 }
 /* ========== 6. EDUCATION ========== */
 #education{background:var(--pitch);color:var(--paper)}
@@ -155,48 +148,57 @@ h1 .l+.l>span{animation-delay:.08s}
 @media(min-width:900px){
   .split{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px}
   .split .sec-h{flex-direction:column;container-type:inline-size}
-  /* BUG FIX: heading is sized to its own column so "EDUCATION" can never run into the timeline.
-     First line = fallback for old browsers, second = container-relative size. */
   .split .sec-h h2{font-size:clamp(2.6rem,5.4vw,5.6rem);font-size:min(8rem,21cqw)}
 }
-.tl{display:grid;gap:48px;padding-left:28px;border-left:1px solid rgba(241,236,226,.35)}
+.tl{display:grid;align-content:start;gap:48px;padding-left:28px;border-left:1px solid rgba(241,236,226,.35)}
 .tl li{position:relative}
 .tl li::before{content:"";position:absolute;left:-34px;top:.5em;width:11px;height:11px;border-radius:50%;background:var(--gold)}
-.tl h3{margin-bottom:10px;font:400 clamp(1.6rem,3vw,2.4rem)/1.1 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
-.tl p{max-width:62ch;opacity:.88}
-
-/* ========== 8. CONTACT + FOOTER ========== */
+.tl h3{font:400 clamp(1.6rem,3vw,2.4rem)/1.2 var(--f-d);letter-spacing:.01em;text-transform:uppercase}
+/* ========== 7. CONTACT + FOOTER ========== */
 #contact{background:var(--ink);color:var(--paper)}
 .rows{border-top:1px solid rgba(241,236,226,.25)}
-.row{display:grid;gap:6px;align-items:center;padding-block:clamp(18px,2.4vw,28px);border-bottom:1px solid rgba(241,236,226,.25)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:center;padding-block:clamp(18px,2.4vw,28px);border-bottom:1px solid rgba(241,236,226,.25)}
 @media(min-width:700px){.row{grid-template-columns:200px minmax(0,1fr)}}
 .row>.mono{color:var(--gold);font-size:1.1rem}
 .val{display:flex;flex-wrap:wrap;align-items:center;gap:16px;font:400 clamp(1.5rem,4vw,3rem)/1.15 var(--f-d);letter-spacing:.015em;overflow-wrap:anywhere;min-width:0}
 .val a{display:inline-flex;align-items:center;gap:12px;min-width:0;min-height:44px;border-bottom:2px solid transparent}
 .val a::after{content:"↗";color:var(--gold);font-size:.7em}
 .val a:hover{border-color:var(--gold)}
+.val a.plain{border-color:rgba(241,236,226,.3)}
+.val a.plain:hover{border-color:var(--gold)}
+.val a.plain::after{content:none}
 .copy{min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:2px;color:var(--gold);font:600 1.05rem/1 var(--f-l);letter-spacing:.03em}
 .copy:hover{background:var(--gold);color:var(--ink)}
-.sp-card{max-width:420px;margin-top:56px;border:1px solid rgba(241,236,226,.25);border-radius:12px;overflow:hidden}
-.sp-card iframe{display:block;width:100%;height:352px;border:0}
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:760px;margin-top:clamp(48px,6vw,72px)}
+@media(min-width:700px){.form{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:206px}}
+@media(min-width:700px) and (max-width:999px){.form{margin-left:0}}
+.field{display:grid;gap:8px;min-width:0}
+.field label{color:var(--gold);font:600 1.1rem/1.2 var(--f-l);letter-spacing:.03em}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid rgba(241,236,226,.35);border-radius:6px;background:rgba(241,236,226,.05);color:var(--paper);font:inherit}
+.field textarea{min-height:160px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:var(--paper)}
+.wide{grid-column:1/-1}
+.send{justify-self:start;min-width:200px;min-height:52px;padding:0 32px;border-radius:6px;background:var(--red);color:var(--white);font:400 1.3rem/1 var(--f-d);letter-spacing:.05em;text-transform:uppercase}
+.send:hover:enabled{background:var(--paper);color:var(--ink)}
+.send:disabled{cursor:default;opacity:.8}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom));background:var(--ink);color:var(--paper)}
 .top{width:48px;height:48px;border:1px solid var(--paper)}
 .top:hover{background:var(--paper);color:var(--ink)}
-/* ========== 9. VIEWER ========== */
-#viewer{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0D0C0B;color:var(--paper);overflow:hidden}
+footer :focus-visible{outline-color:var(--gold)}
+/* ========== 8. VIEWER ========== */
+#viewer{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--paper);overflow:hidden}
 #viewer[open]{display:flex;flex-direction:column}
 .vt{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px}
-.vt>.mono{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vr{display:flex;align-items:center;gap:16px;flex:none}
 .vc{color:var(--gold)}
-.x,.nv{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(241,236,226,.35);border-radius:2px;font-size:1.5rem;line-height:1}
+.x,.nv{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(241,236,226,.35);border-radius:50%;font-size:1.5rem;line-height:1}
 .x:hover,.nv:hover{background:var(--paper);color:var(--ink)}
 .stage{position:relative;flex:1;min-height:0;touch-action:pinch-zoom;user-select:none;cursor:grab}
 .stage.drag{cursor:grabbing}
-.stage img{position:absolute;left:72px;top:8px;width:calc(100% - 144px);height:calc(100% - 16px);object-fit:contain;transition:opacity .18s,transform .22s var(--ease)}
+.stage img{position:absolute;left:72px;top:8px;width:calc(100% - 144px);height:calc(100% - 16px);object-fit:contain;color:transparent;transition:opacity .18s,transform .22s var(--ease)}
 .stage.drag img{transition:none}
 .stage img.out{opacity:0}
-.nv{position:absolute;z-index:2;top:50%;margin-top:-24px;background:#0D0C0B}
+.nv{position:absolute;z-index:2;top:50%;margin-top:-24px;background:#000}
 .nv.p{left:12px}.nv.n{right:12px}
 .ld{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;border:2px solid #444;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -205,7 +207,7 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
   .stage img{left:8px;width:calc(100% - 16px)}
   .nv{top:auto;bottom:-60px;margin:0}
 }
-/* Reduced motion: UI animations off, but the ticker keeps looping (slower, no scrollbar) */
+/* Reduced motion: UI animations off, ticker keeps looping slowly */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -226,7 +228,7 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
         <li><a href="#about" style="--i:0"><i aria-hidden="true">01</i>About</a></li>
         <li><a href="#projects" style="--i:1"><i aria-hidden="true">02</i>Projects</a></li>
         <li><a href="#education" style="--i:2"><i aria-hidden="true">03</i>Education</a></li>
-        <li><a href="#contact" style="--i:4"><i aria-hidden="true">05</i>Contact</a></li>
+        <li><a href="#contact" style="--i:3"><i aria-hidden="true">04</i>Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -242,7 +244,7 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
     <div class="wrap hero-in">
       <div>
         <h1 id="t-a"><span class="l"><span>Alok</span></span> <span class="l"><span>Sharma</span></span></h1>
-        <p class="tag">I am a Computer Science student designing premium football posters, youtube thumbnails, and social media flyers.</p>
+        <p class="tag">I am a Computer Science student designing premium football posters, YouTube thumbnails, and social media flyers.</p>
       </div>
       <div class="collage" id="collage"></div>
     </div>
@@ -262,9 +264,9 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
     <div class="wrap split">
       <div class="sec-h"><span class="mono">03</span><h2 id="t-e">Education</h2></div>
       <ul class="tl">
-        <li><h3>Mahakavi Devkota Memorial Secondary School (2010-2022)</li>
+        <li><h3>Mahakavi Devkota Memorial Secondary School (2010-2022)</h3></li>
         <li><h3>Reliance International Academy (2022-2024)</h3></li>
-        <li><h3>Amrit Campus (2024-current)</li>
+        <li><h3>Amrit Campus (2024-current)</h3></li>
       </ul>
     </div>
   </section>
@@ -275,10 +277,16 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
       <ul class="rows">
         <li class="row"><span class="mono">Email</span><span class="val"><a href="mailto:alokkynwa@gmail.com">alokkynwa@gmail.com</a><button class="copy" id="copy" type="button" aria-live="polite">Copy</button></span></li>
         <li class="row"><span class="mono">Phone</span><span class="val"><a href="tel:+9779843538473">+9779843538473</a></span></li>
-        <li class="row"><span class="mono">Instagram</span><span class="val">alokynwa / alok.ynwa</span></li>
-        <li class="row"><span class="mono">X</span><span class="val">alokynwa</span></li>
+        <li class="row"><span class="mono">Instagram</span><span class="val"><span><a class="plain" href="https://www.instagram.com/alokynwa/" target="_blank" rel="noopener">alokynwa</a> / <a class="plain" href="https://www.instagram.com/alok.ynwa/" target="_blank" rel="noopener">alok.ynwa</a></span></span></li>
+        <li class="row"><span class="mono">X</span><span class="val"><a class="plain" href="https://x.com/alokynwa" target="_blank" rel="noopener">alokynwa</a></span></li>
       </ul>
-      <div class="sp-card"><iframe title="Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZEVXbMDoHDwVN2tF?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+      <form class="form" id="form">
+        <div class="field"><label for="f-name">Name</label><input id="f-name" name="from_name" type="text" autocomplete="name" pattern=".*\S.*" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="from_email" type="email" autocomplete="email" required></div>
+        <div class="field wide"><label for="f-msg">Message</label><textarea id="f-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><input name="botcheck" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="send wide" id="send" type="submit" aria-live="polite">Send</button>
+      </form>
     </div>
   </section>
 </main>
@@ -287,8 +295,8 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
 
 <dialog id="viewer" aria-label="Image viewer">
   <div class="vt">
-    <span class="mono" id="vtitle"></span>
-    <div class="vr"><span class="mono vc" id="vcount" aria-live="polite"></span><button class="x" id="vx" type="button" aria-label="Close">×</button></div>
+    <span class="mono vc" id="vcount" aria-live="polite"></span>
+    <button class="x" id="vx" type="button" aria-label="Close">×</button>
   </div>
   <div class="stage" id="stage">
     <img id="vimg" alt="" draggable="false">
@@ -298,48 +306,47 @@ footer{display:flex;justify-content:flex-end;padding:24px var(--pad) calc(24px +
   </div>
 </dialog>
 
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 /* ============================================================
    PROJECTS — add or remove posters here.
-   Structure: folder name → array of { title, img }
-   The folder order here is the order on the page.
+   Structure: category name → array of { title, img }
+   The category order here is the order on the page.
+   Titles are used as alt text only.
    ============================================================ */
 const PROJECTS = {
-  "Matchday": [
+  "Sports Graphics": [
     { title: "argvaut", img: "portugalvcongo copy.jpg" },
-     { title: "porvcol", img: "poruzb copy.jpg" },
-     { title: "livvpsg", img: "livvpsg.jpeg" },
-     { title: "livvatm", img: "lfcvatm.jpeg" },
-     { title: "fravwe", img: "fravswe.jpeg" }, 
-     { title: "arsmun", img: "arsmun copy.jpg" }, 
-     { title: "llvjk", img: "llvjk.jpeg" },
-     { title: "argvspa", img: "argvspa copy.jpg" },
+    { title: "porvcol", img: "poruzb copy.jpg" },
+    { title: "livvpsg", img: "livvpsg.jpeg" },
+    { title: "livvatm", img: "lfcvatm.jpeg" },
+    { title: "fravwe", img: "fravswe.jpeg" },
+    { title: "arsmun", img: "arsmun copy.jpg" },
+    { title: "llvjk", img: "llvjk.jpeg" },
+    { title: "argvspa", img: "argvspa copy.jpg" },
     { title: "livvmun", img: "livvmunatanfield. copy.jpg" },
     { title: "boxingday", img: "sasaa copy.jpg" },
     { title: "fravspa", img: "fravspa.jpeg" },
     { title: "engvnor", img: "engnorway.jpg" },
-    { title: "spavbel", img: "spainbelgium.jpeg" }, 
+    { title: "spavbel", img: "spainbelgium.jpeg" },
     { title: "porvcon", img: "porcong.jpeg" },
     { title: "livvbre", img: "lfcvbre copy.jpg" },
-    { title: "livvgal", img: "livvgal.jpeg" }
-  ],
-    "Thumbnails": [
-    { title: "what next?", img: "dilemma copy.jpg" },
-    { title: "chaos", img: "chaos copy.jpg" }
-  ],
-  "Danke": [
+    { title: "livvgal", img: "livvgal.jpeg" },
     { title: "cr7", img: "cr7 copy.jpg" },
     { title: "szobo8", img: "WhatsApp Image 2026-07-17 at 10.23.59 PM.jpeg" },
     { title: "curtisjonesfinal.jpg", img: "curtisjonesfinal.jpg" },
     { title: "ThankyouMo.jpeg", img: "ThankyouMo.jpeg" },
-    { title: "ThankyouRobbo.jpeg", img: "ThankyouRobbo.jpeg" },
+    { title: "ThankyouRobbo.jpeg", img: "ThankyouRobbo.jpeg" }
   ],
-  " Others": [
-     { title: "merrychristmas", img: "merrychristmas copy.jpg" },
+  "Flyers": [
+    { title: "merrychristmas", img: "merrychristmas copy.jpg" },
     { title: "slotout.jpeg", img: "slotout.jpeg" },
-   { title: "noteveryone copy.jpg", img: "noteveryone copy.jpg" },
-     { title: "top5 copy.jpg", img: "top5 copy.jpg" },
-     
+    { title: "noteveryone copy.jpg", img: "noteveryone copy.jpg" },
+    { title: "top5 copy.jpg", img: "top5 copy.jpg" }
+  ],
+  "Thumbnails": [
+    { title: "what next?", img: "dilemma copy.jpg" },
+    { title: "chaos", img: "chaos copy.jpg" }
   ]
 };
 
@@ -358,7 +365,6 @@ let list = [], cur = 0, opener = null, token = 0;
 function show(i) {
   cur = (i + list.length) % list.length;
   const it = list[cur], t = ++token, next = new Image();
-  $('#vtitle').textContent = it.title;
   $('#vcount').textContent = pad(cur + 1) + ' / ' + pad(list.length);
   vimg.classList.add('out');
   const wait = setTimeout(() => { if (t === token) vld.hidden = false; }, 200);
@@ -396,7 +402,7 @@ dlg.addEventListener('keydown', e => {
 let swipe = null;
 stage.addEventListener('pointerdown', e => {
   if (!e.isPrimary || e.button !== 0 || e.target.closest('button')) return;
-  swipe = { x: e.clientX, dx: 0, onImage: e.target === vimg, px: e.clientX, py: e.clientY };
+  swipe = { x: e.clientX, dx: 0, px: e.clientX, py: e.clientY };
   stage.setPointerCapture(e.pointerId);
   stage.classList.add('drag');
 });
@@ -414,7 +420,6 @@ function endSwipe(e) {
   if (Math.abs(s.dx) > 50) show(cur + (s.dx < 0 ? 1 : -1));
   else if (Math.abs(s.dx) < 6 && !insidePoster(s.px, s.py)) dlg.close();
 }
-/* true when the point is on the visible picture, not the empty space around it */
 function insidePoster(x, y) {
   if (!vimg.naturalWidth) return false;
   const r = vimg.getBoundingClientRect();
@@ -444,14 +449,16 @@ Object.entries(PROJECTS).forEach(([name, items]) => {
   cat.innerHTML = '<div class="cat-h"><h3></h3><span class="mono"></span><hr></div><ul class="grid"></ul>';
   $('h3', cat).textContent = name;
   $('.mono', cat).textContent = pad(items.length);
-  items.forEach((it, k) => {
+  items.forEach(it => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.className = 'card';
-    b.innerHTML = '<span class="frame"><img loading="lazy" decoding="async" draggable="false"><span class="go" aria-hidden="true">↗</span></span><span class="cap"><span class="mono"></span><span class="mono"></span></span>';
-    const frame = $('.frame', b), img = $('img', b), cap = $$('.mono', b);
-    cap[0].textContent = pad(k + 1); cap[1].textContent = it.title;
+    b.innerHTML = '<span class="frame"><img loading="lazy" decoding="async" draggable="false"></span>';
+    const frame = $('.frame', b), img = $('img', b);
     img.alt = it.title;
-    img.onload = () => frame.classList.add('ready');
+    img.onload = () => {
+      frame.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+      frame.classList.add('ready');
+    };
     img.onerror = () => frame.classList.add('err');
     img.src = src(it);
     b.item = it;
@@ -467,19 +474,18 @@ chips.addEventListener('click', e => {
   const b = e.target.closest('.chip'); if (!b) return;
   $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', c === b));
   $$('.cat', gal).forEach(c => { c.hidden = !(b.dataset.f === 'All' || c.dataset.cat === b.dataset.f); });
-  /* if already deep in the gallery, return to the start of the new set */
   const bar = $('#chipbar');
   const y = gal.getBoundingClientRect().top + scrollY - bar.offsetHeight - $('header').offsetHeight - 32;
   if (scrollY > y) scrollTo({ top: y, behavior: 'auto' });
   if (!RM && gal.animate) gal.animate([{ opacity: 0 }, { opacity: 1 }], 200);
 });
 
-/* ---------- hero posters (Matchday first) ---------- */
+/* ---------- hero posters ---------- */
 const collage = $('#collage');
 let z = 5;
 ALL.slice(0, 4).forEach((it, k) => {
   const b = document.createElement('button'), img = document.createElement('img');
-  b.type = 'button'; b.className = 'pc'; b.setAttribute('aria-label', it.title);
+  b.type = 'button'; b.className = 'pc';
   img.alt = it.title; img.decoding = 'async'; img.loading = k ? 'lazy' : 'eager'; img.draggable = false;
   img.onerror = () => b.classList.add('err');
   img.src = src(it);
@@ -510,13 +516,13 @@ ALL.slice(0, 4).forEach((it, k) => {
   b.addEventListener('pointerup', stop);
   b.addEventListener('pointercancel', stop);
   b.addEventListener('click', e => {
-    if (moved && e.detail) return;           /* it was a drag, not a click */
+    if (moved && e.detail) return;
     openViewer(ALL, k, b);
   });
   WIDE.addEventListener('change', () => { x = y = 0; b.style.translate = ''; b.style.zIndex = ''; });
 });
 
-/* ---------- mouse drag for sideways rows (touch scrolls natively) ---------- */
+/* ---------- mouse drag for sideways rows ---------- */
 function dragScroll(el) {
   let start = null, moved = false;
   el.addEventListener('pointerdown', e => {
@@ -542,7 +548,7 @@ function dragScroll(el) {
 dragScroll(chips);
 dragScroll(collage);
 
-/* ---------- ticker (always loops; paused when off screen or hovered) ---------- */
+/* ---------- ticker ---------- */
 const words = [...Object.keys(PROJECTS), 'football posters', 'creative visuals', 'Instagram reels', 'European football'];
 const run = words.map(w => '<span>' + w + '</span><span class="sp">/</span>').join('');
 $('#tk').innerHTML = run.repeat(4);
@@ -577,8 +583,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 $$('main section').forEach(s => spy.observe(s));
 
-/* ---------- icon fallback, copy email, back to top ---------- */
-$$('.sk img').forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
+/* ---------- copy email, back to top ---------- */
 $('#copy').onclick = async e => {
   const b = e.currentTarget, value = 'alokkynwa@gmail.com';
   let ok = false;
@@ -593,6 +598,34 @@ $('#copy').onclick = async e => {
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 };
 $('#totop').onclick = () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+
+/* ---------- contact form (EmailJS) ---------- */
+try { if (window.emailjs) emailjs.init({ publicKey: "yZJw9EeH12xS_hpX5" }); }
+catch (err) { console.error(err); }
+
+const form = $('#form'), send = $('#send');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (send.disabled || form.elements.botcheck.value) return;
+  const templateParams = {
+    from_name: form.elements.from_name.value,
+    from_email: form.elements.from_email.value,
+    message: form.elements.message.value
+  };
+  const fields = $$('.field input, .field textarea', form);
+  send.disabled = true;
+  send.textContent = 'Sending…';
+  fields.forEach(f => { f.readOnly = true; });
+  let ok = false;
+  try {
+    const response = await emailjs.send('service_qa1fl7f', 'template_zu2bqc7', templateParams);
+    ok = response.status === 200;
+  } catch (err) { console.error(err); }
+  fields.forEach(f => { f.readOnly = false; });
+  if (ok) form.reset();
+  send.textContent = ok ? 'SUCCESS ✓' : 'ERROR ✕';
+  setTimeout(() => { send.textContent = 'Send'; send.disabled = false; }, 4000);
+});
 </script>
 </body>
 </html>
