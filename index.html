@@ -214,6 +214,12 @@ footer :focus-visible{outline-color:var(--gold)}
   nav a{opacity:1;transform:none}
   .tk{animation:tk 90s linear infinite!important}
 }
+   .send{position:relative;overflow:hidden;min-width:200px;min-height:52px;padding:0 24px;background:var(--red);color:var(--white);font:400 1.3rem var(--f-d);letter-spacing:.04em;text-transform:uppercase}
+.send::before{content:"⚽";position:absolute;left:-40px;top:50%;translate:0 -50%}
+.send.kick{color:transparent}
+.send.kick::before{animation:kick .8s var(--ease) forwards}
+.send.goal{background:var(--pitch);color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+@keyframes kick{to{left:calc(100% + 10px);rotate:720deg}}
 </style>
 </head>
 <body>
@@ -622,10 +628,26 @@ form.addEventListener('submit', async e => {
     ok = response.status === 200;
   } catch (err) { console.error(err); }
   fields.forEach(f => { f.readOnly = false; });
-  if (ok) form.reset();
-  send.textContent = ok ? 'SUCCESS ✓' : 'ERROR ✕';
-  setTimeout(() => { send.textContent = 'Send'; send.disabled = false; }, 4000);
+  if (ok) {
+    form.reset();
+    goal(send);
+  } else {
+    send.textContent = 'ERROR ✕';
+  }
+  setTimeout(() => { send.textContent = 'Send'; send.disabled = false; }, 3200);
 });
+   function goal(btn){
+  btn.classList.add('kick');
+  setTimeout(()=>{
+    btn.classList.remove('kick');
+    btn.classList.add('goal');
+    btn.textContent='GOAL! Sent';
+  },800);
+  setTimeout(()=>{
+    btn.classList.remove('goal');
+    btn.textContent='Send';
+  },3200);
+}
 </script>
 </body>
 </html>
